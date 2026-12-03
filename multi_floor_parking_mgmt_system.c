@@ -35,7 +35,6 @@ int main() {
             printf("Enter Floor (0-1), Row (0-1), Slot (0-2): ");
             scanf("%d %d %d", &f, &r, &c);
 
-            // Check if coordinates are valid
             if (f < 0 || f > 1 || r < 0 || r > 1 || c < 0 || c > 2) {
                 printf("Invalid Floor, Row, or Slot!\n");
                 continue;
