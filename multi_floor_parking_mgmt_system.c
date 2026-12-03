@@ -5,11 +5,12 @@ int main() {
     int f, r, c, carNo, choice;
 
     while (1) {
-        printf("\n=== MULTI-FLOOR PARKING SYSTEM ===\n");
+        printf("\n=== MULTI-FLOOR PARKING MANAGEMENT SYSTEM ===\n");
         printf("1. Park Car\n");
         printf("2. Remove Car\n");
         printf("3. Show Floor\n");
-        printf("4. Exit\n");
+        printf("4. Check Memory Address (Row & Column Major)\n");
+        printf("5. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
@@ -65,6 +66,29 @@ int main() {
             }
         }
         else if (choice == 4) {
+            printf("Enter Floor(i), Row(j), Col(k) to check address: ");
+            scanf("%d %d %d", &f, &r, &c);
+
+            if (f < 0 || f > 1 || r < 0 || r > 1 || c < 0 || c > 2) {
+                printf("Invalid Floor, Row, or Slot!\n");
+                continue;
+            }
+
+            unsigned long B = (unsigned long)&parking[0][0][0];
+            int W = sizeof(int);
+            int R = 2, C = 3;
+
+            unsigned long rowMajor = B + W * ((f * R * C) + (r * C) + c);
+            unsigned long colMajor = B + W * ((f * R * C) + (c * R) + r);
+
+            printf("\n--- Memory Address Analysis ---\n");
+            printf("Base Address (B)        : %lu\n", B);
+            printf("Row-Major Address       : %lu\n", rowMajor);
+            printf("Compiler Actual Address : %lu\n", (unsigned long)&parking[f][r][c]);
+            printf("Column-Major Address    : %lu\n", colMajor);
+        }
+        else if (choice == 5) {
+            printf("Exiting program...\n");
             break;
         }
         else {
